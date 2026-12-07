@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LOOK | Kapalıçarşı’da Lokum</title>
+<title>DÜKKAN ADI | Kapalıçarşı’da Lokum</title>
 <meta name="description" content="Kapalıçarşı’da taze, geleneksel Türk lokumu. Fıstıklı, cevizli, gül, nar ve daha fazlası. Tadarak seçin, hediyelik kutular hazırlayalım.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
@@ -58,11 +58,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);m
 
 /* Fiyat listesi */
 .list{list-style:none;padding:0}
-.list li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.list .cube{width:44px;border-radius:10px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.14)}
+.list li{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.list .cube{margin:auto;width:44px;border-radius:10px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.14)}
 .list .cube::after{background-size:7px 7px,11px 11px}
 .list strong{display:block;font-size:1.05rem}
 .list span.d{color:var(--plum);font-size:.95rem}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--line)}
+.hero-img{width:100%;max-width:420px;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:1px solid var(--line);justify-self:center}
 .price{font-weight:700;white-space:nowrap}
 .note{margin-top:18px;font-size:.92rem;color:var(--plum)}
 
@@ -126,6 +128,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <a class="logo" href="#">DÜKKAN ADI</a>
     <nav>
       <a href="#urunler">Lokumlar</a>
+      <a href="#hediyelik">Hediyelik</a>
       <a href="#hakkimizda">Hakkımızda</a>
       <a href="#ziyaret">Bize ulaşın</a>
     </nav>
@@ -143,7 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <a class="btn alt" href="#ziyaret">Dükkanı bul</a>
       </div>
     </div>
-    <div class="tray" aria-hidden="true">
+    <div class="tray" id="tepsi" aria-hidden="true">
       <div class="cube" style="--c:#E88FA6"></div>
       <div class="cube" style="--c:#9DBF6A"></div>
       <div class="cube" style="--c:#F2B84B"></div>
@@ -163,6 +166,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <p class="sub">Miktarı seçip sepete ekleyin, siparişinizi tamamlayın.</p>
     <ul class="list" id="urunListesi"></ul>
     <p class="note">Hediye kutusu ve toplu sipariş için de WhatsApp’tan yazabilirsiniz.</p>
+  </div>
+</section>
+
+<section id="hediyelik">
+  <div class="wrap">
+    <h2>Hediyelik eşyalar</h2>
+    <p class="sub">Kapalıçarşı’dan hatıra ve hediye için seçtiklerimiz. Adet olarak sepete ekleyebilirsiniz.</p>
+    <ul class="list" id="hediyeListesi"></ul>
   </div>
 </section>
 
@@ -237,35 +248,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const WA_NUMBER = "90XXXXXXXXXX";
 // iyzico hazır olunca true yap. false iken "Kartla öde" butonu görünür ama pasif ("yakında") kalır.
 const ONLINE_ODEME = false;
-// DEĞİŞTİR: ürünler. p = kg fiyatı (₺). Aynı id ve fiyatlar netlify/functions/odeme.js içinde de olmalı.
+// DEĞİŞTİR: ürünler. Lokum kg ile, u:"adet" olanlar tane ile satılır. img = ürün fotoğrafı yolu (isteğe bağlı). p = kg fiyatı (₺). Aynı id ve fiyatlar netlify/functions/odeme.js içinde de olmalı.
 const PRODUCTS = [
   {id:"sade", n:"Sade lokum",     d:"Klasik, yumuşak ve hafif.",         p:0, c:"#F3E6D0"},
   {id:"fistik", n:"Antep fıstıklı", d:"Bol fıstıklı, en çok tercih edilen.", p:0, c:"#9DBF6A"},
   {id:"ceviz", n:"Cevizli",        d:"Kıtır cevizli, dolgun tat.",        p:0, c:"#F2B84B"},
   {id:"gul", n:"Gül aromalı",    d:"Hafif ve çiçeksi.",                 p:0, c:"#E88FA6"},
-  {id:"nar", n:"Nar aromalı",    d:"Ekşimsi ve ferah.",                 p:0, c:"#B5283F"},
-  {id:"limon", n:"Limonlu",        d:"Hafif ekşi, ferah bir tat.",        p:0, c:"#F6E27A"}
+  {id:"nar", img:"images/nar-lokum.jpg", n:"Nar aromalı",    d:"Ekşimsi ve ferah.",                 p:0, c:"#B5283F"},
+  {id:"limon", n:"Limonlu",        d:"Hafif ekşi, ferah bir tat.",        p:0, c:"#F6E27A"},
+  // HEDİYELİK: t:"hediye" ve u:"adet" yaz. p = tanesinin fiyatı (₺).
+  {id:"cezve", t:"hediye", u:"adet", n:"Bakır cezve",        d:"El işi, hediyelik.",          p:0, c:"#C98B5A"},
+  {id:"cay",   t:"hediye", u:"adet", n:"Çay bardağı seti",   d:"6’lı, hediye paketli.",       p:0, c:"#B5283F"},
+  {id:"nazar", t:"hediye", u:"adet", n:"Nazar boncuğu",      d:"Duvar ve kapı süsü.",         p:0, c:"#3B6FB6"},
+  {id:"kutu",  t:"hediye", u:"adet", n:"Hazır hediye kutusu", d:"Karışık lokum, süslü kutu.", p:0, c:"#9B6FB0"}
 ];
+// FOTOĞRAFLAR: dosyaları GitHub'da "images" klasörüne yükle. Boş bırakırsan renkli lokum küpleri görünür.
+const HERO_IMG = ""; // örnek: "images/dukkan.jpg" (yatay, en az 1200 piksel genişlik)
 const STEP = 250; // her dokunuşta eklenen gram
 const cart = {};  // ürün sırası -> gram
 const $ = s => document.querySelector(s);
 const fmtG = g => g < 1000 ? g + " g" : (g/1000).toLocaleString("tr-TR") + " kg";
 const fmtP = v => v.toLocaleString("tr-TR", {maximumFractionDigits:2}) + " ₺";
-const lineP = i => PRODUCTS[i].p * (cart[i]||0) / 1000;
+const unitOf = i => PRODUCTS[i].u === "adet" ? "adet" : "kg";
+const stepOf = i => unitOf(i) === "adet" ? 1 : STEP;
+const fmtQ = (i,q) => unitOf(i) === "adet" ? q + " adet" : fmtG(q);
+const lineP = i => unitOf(i) === "adet" ? PRODUCTS[i].p * (cart[i]||0) : PRODUCTS[i].p * (cart[i]||0) / 1000;
 
-$("#urunListesi").innerHTML = PRODUCTS.map((x,i) => `
+const rowHtml = (x,i) => `
   <li>
-    <div class="cube" style="--c:${x.c}"></div>
+    ${x.img ? `<img class="thumb" src="${x.img}" alt="${x.n}" loading="lazy" width="64" height="64">` : `<div class="cube" style="--c:${x.c}"></div>`}
     <div><strong>${x.n}</strong><span class="d">${x.d}</span></div>
     <div class="buy">
-      <span class="price">${x.p>0 ? fmtP(x.p)+" / kg" : "Fiyat için sorun"}</span>
+      <span class="price">${x.p>0 ? fmtP(x.p)+(x.u==="adet" ? " / adet" : " / kg") : "Fiyat için sorun"}</span>
       <div class="qty">
         <button type="button" data-i="${i}" data-d="-1" aria-label="${x.n} azalt">−</button>
         <output id="q${i}">0</output>
         <button type="button" data-i="${i}" data-d="1" aria-label="${x.n} artır">+</button>
       </div>
     </div>
-  </li>`).join("");
+  </li>`;
+const fill = (sel, t) => $(sel).innerHTML = PRODUCTS.map((x,i) => (x.t||"lokum") === t ? rowHtml(x,i) : "").join("");
+fill("#urunListesi", "lokum");
+fill("#hediyeListesi", "hediye");
 
 function totals(){
   const idx = Object.keys(cart).filter(i => cart[i] > 0);
@@ -273,23 +297,25 @@ function totals(){
 }
 
 function refresh(){
-  PRODUCTS.forEach((_,i) => $("#q"+i).textContent = cart[i] ? fmtG(cart[i]) : "0");
+  PRODUCTS.forEach((_,i) => $("#q"+i).textContent = cart[i] ? fmtQ(i, cart[i]) : "0");
   const {idx, sum} = totals();
   $("#bar").hidden = idx.length === 0;
   $("#cnt").textContent = idx.length;
   $("#lines").innerHTML = idx.map(i => `
-    <li><span>${PRODUCTS[i].n}<small>${fmtG(cart[i])}${PRODUCTS[i].p>0 ? " · "+fmtP(lineP(i)) : ""}</small></span>
+    <li><span>${PRODUCTS[i].n}<small>${fmtQ(i, cart[i])}${PRODUCTS[i].p>0 ? " · "+fmtP(lineP(i)) : ""}</small></span>
     <button type="button" data-rm="${i}">Kaldır</button></li>`).join("");
   $("#total").textContent = sum > 0 ? "Tahmini toplam: " + fmtP(sum) : "";
   if (idx.length === 0 && $("#sepet").open) $("#sepet").close();
 }
 
-$("#urunListesi").addEventListener("click", e => {
+const onQty = e => {
   const b = e.target.closest("button[data-i]"); if (!b) return;
   const i = b.dataset.i;
-  cart[i] = Math.max(0, (cart[i]||0) + STEP * Number(b.dataset.d));
+  cart[i] = Math.max(0, (cart[i]||0) + stepOf(i) * Number(b.dataset.d));
   refresh();
-});
+};
+$("#urunListesi").addEventListener("click", onQty);
+$("#hediyeListesi").addEventListener("click", onQty);
 $("#lines").addEventListener("click", e => {
   const b = e.target.closest("button[data-rm]"); if (!b) return;
   delete cart[b.dataset.rm]; refresh();
@@ -319,7 +345,7 @@ $("#send").addEventListener("click", async () => {
 $("#wa").addEventListener("click", () => {
   const {idx, sum} = totals(); if (!idx.length) return;
   let t = "Merhaba, sipariş vermek istiyorum:\n\n";
-  idx.forEach(i => t += "• " + PRODUCTS[i].n + ": " + fmtG(cart[i]) + "\n");
+  idx.forEach(i => t += "• " + PRODUCTS[i].n + ": " + fmtQ(i, cart[i]) + "\n");
   if (sum > 0) t += "\nTahmini toplam: " + fmtP(sum);
   const name = $("#ad").value.trim(), phone = $("#tel").value.trim(), address = $("#adres").value.trim();
   if (name) t += "\n\nAd: " + name;
@@ -328,6 +354,7 @@ $("#wa").addEventListener("click", () => {
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t), "_blank", "noopener");
 });
 if (!ONLINE_ODEME) { $("#send").disabled = true; $("#send").textContent = "Kartla öde (yakında)"; }
+if (HERO_IMG) { $("#tepsi").outerHTML = `<img class="hero-img" src="${HERO_IMG}" alt="Kapalıçarşı’daki dükkanımızdan lokumlar" width="420" height="315">`; }
 refresh();
 </script>
 
