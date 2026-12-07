@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DÜKKAN ADI | Kapalıçarşı’da Lokum</title>
+<meta name="description" content="Kapalıçarşı’da taze, geleneksel Türk lokumu. Fıstıklı, cevizli, gül, nar ve daha fazlası. Tadarak seçin, hediyelik kutular hazırlayalım.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sugar:#FAF7FB; --ink:#2B1B2E; --plum:#5A3A5E; --pistachio:#9DBF6A;
+  --rose:#E88FA6; --pomegranate:#B5283F; --saffron:#F2B84B; --line:#E4DAE6;
+  --serif:"Young Serif",Georgia,serif; --sans:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sugar);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pomegranate);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Üst bar */
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:var(--serif);font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:20px;font-weight:500;font-size:.95rem}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+/* Hero */
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:820px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.1;margin-bottom:18px}
+.hero p{max-width:46ch;color:var(--plum);font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--pomegranate);border-color:var(--pomegranate);color:#fff}
+.btn.main:hover{background:#98203a;border-color:#98203a}
+.btn.alt:hover{background:var(--ink);color:var(--sugar)}
+
+/* Lokum tepsisi */
+.tray{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:22px;max-width:380px;justify-self:center;width:100%}
+.cube{aspect-ratio:1;border-radius:14px;position:relative;background:var(--c);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.22),inset 0 -12px 18px rgba(0,0,0,.14)}
+.cube::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.8;
+  background-image:radial-gradient(rgba(255,255,255,.95) 1.2px,transparent 1.6px),radial-gradient(rgba(255,255,255,.8) 1px,transparent 1.4px);
+  background-size:11px 11px,17px 17px;background-position:0 0,5px 7px}
+.cube:nth-child(3n+1){transform:rotate(-2deg)}
+.cube:nth-child(3n+2){transform:rotate(1.5deg)}
+.cube:nth-child(3n){transform:rotate(-1deg)}
+
+/* Bölümler */
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:8px}
+.sub{color:var(--plum);margin-bottom:28px;max-width:52ch}
+
+/* Fiyat listesi */
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.list .cube{width:44px;border-radius:10px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.14)}
+.list .cube::after{background-size:7px 7px,11px 11px}
+.list strong{display:block;font-size:1.05rem}
+.list span.d{color:var(--plum);font-size:.95rem}
+.price{font-weight:700;white-space:nowrap}
+.note{margin-top:18px;font-size:.92rem;color:var(--plum)}
+
+/* Sepet */
+.buy{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:1.2rem;line-height:1;cursor:pointer;font-family:inherit}
+.qty button:hover{background:var(--ink);color:var(--sugar)}
+.qty output{min-width:52px;text-align:center;font-weight:700;font-size:.92rem}
+.bar{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;z-index:5;padding:0 16px}
+.bar[hidden]{display:none}
+.bar .btn{cursor:pointer;font-family:inherit;font-size:1rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+dialog{border:none;border-radius:20px;max-width:440px;width:calc(100% - 32px);padding:22px;color:var(--ink);background:var(--sugar)}
+dialog::backdrop{background:rgba(43,27,46,.55)}
+dialog h3{font-family:var(--serif);font-weight:400;font-size:1.4rem;margin-bottom:12px}
+.lines{list-style:none;padding:0;margin-bottom:14px}
+.lines li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.lines small{display:block;color:var(--plum)}
+.lines button{background:none;border:none;color:var(--pomegranate);font-weight:700;cursor:pointer;font-family:inherit}
+dialog input,dialog textarea{width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:1rem;margin-bottom:12px}
+dialog input{margin-bottom:10px;height:44px}
+.kvkk{font-size:.85rem;color:var(--plum);margin-bottom:10px}
+.hata{color:var(--pomegranate);font-weight:700;margin-bottom:10px}
+.hata:empty{display:none}
+.total{font-weight:700;margin-bottom:12px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .btn{cursor:pointer;font-family:inherit;font-size:1rem;background:#fff}
+.actions .btn:disabled{opacity:.55;cursor:not-allowed}
+.actions .btn.main{background:var(--pomegranate)}
+
+/* Hakkımızda */
+.about{display:grid;gap:28px}
+@media(min-width:820px){.about{grid-template-columns:1fr 1fr}}
+.about p+p{margin-top:14px}
+.facts{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.facts h3{font-family:var(--serif);font-weight:400;font-size:1.2rem;margin-bottom:10px}
+.facts ul{padding-left:18px}
+.facts li+li{margin-top:6px}
+
+/* Ziyaret */
+.visit{display:grid;gap:28px}
+@media(min-width:820px){.visit{grid-template-columns:1fr 1fr}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+dt{font-weight:700}
+dd{margin:0}
+
+footer{background:var(--ink);color:#e9dfeb;padding:28px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* WhatsApp */
+.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#073b1a;font-weight:700;text-decoration:none;padding:13px 20px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5}
+.wa:hover{background:#1fbd5b}
+.sr{position:absolute;left:-9999px}
+@media(max-width:520px){nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">DÜKKAN ADI</a>
+    <nav>
+      <a href="#urunler">Lokumlar</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#ziyaret">Bize ulaşın</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Kapalıçarşı’nın kalbinde, taze lokum.</h1>
+      <p>Fıstıklı, cevizli, gül ve nar aromalı geleneksel Türk lokumları. Tadarak seçin, istediğiniz kadar alın ya da hediye kutusu hazırlayalım.</p>
+      <div class="btns">
+        <a class="btn main" href="#urunler">Lokumları gör</a>
+        <a class="btn alt" href="#ziyaret">Dükkanı bul</a>
+      </div>
+    </div>
+    <div class="tray" aria-hidden="true">
+      <div class="cube" style="--c:#E88FA6"></div>
+      <div class="cube" style="--c:#9DBF6A"></div>
+      <div class="cube" style="--c:#F2B84B"></div>
+      <div class="cube" style="--c:#B5283F"></div>
+      <div class="cube" style="--c:#F3E6D0"></div>
+      <div class="cube" style="--c:#E88FA6"></div>
+      <div class="cube" style="--c:#9DBF6A"></div>
+      <div class="cube" style="--c:#B5283F"></div>
+      <div class="cube" style="--c:#F2B84B"></div>
+    </div>
+  </div>
+</div>
+
+<section id="urunler">
+  <div class="wrap">
+    <h2>Lokumlarımız</h2>
+    <p class="sub">Miktarı seçip sepete ekleyin, siparişinizi tamamlayın.</p>
+    <ul class="list" id="urunListesi"></ul>
+    <p class="note">Hediye kutusu ve toplu sipariş için de WhatsApp’tan yazabilirsiniz.</p>
+  </div>
+</section>
+
+<section id="hakkimizda">
+  <div class="wrap about">
+    <div>
+      <h2>Hakkımızda</h2>
+      <!-- DEĞİŞTİR: kendi hikayeni yaz (kaç yıldır, aile işi mi, tarifin özelliği ne) -->
+      <p>Kapalıçarşı’da yıllardır lokum satıyoruz. Ürünlerimizi taze tutar, müşterimizin tadına bakmadan bir şey almasını istemeyiz.</p>
+      <p>Yurt içinden ve yurt dışından gelen misafirlerimize çeşitleri tanıtır, isteğe göre özel kutular hazırlarız.</p>
+    </div>
+    <div class="facts">
+      <h3>Bilmeniz gerekenler</h3>
+      <ul>
+        <li>Tadım yapabilirsiniz</li>
+        <li>Hediye kutusu hazırlıyoruz</li>
+        <li>Turist ve toplu siparişlere uygun paketleme</li>
+        <li>İngilizce ve Türkçe hizmet</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="ziyaret">
+  <div class="wrap visit">
+    <div>
+      <h2>Bize ulaşın</h2>
+      <p class="sub">Dükkana uğrayın ya da WhatsApp’tan sipariş verin.</p>
+      <a class="btn main" href="https://wa.me/90XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp’tan yaz</a>
+    </div>
+    <dl>
+      <!-- DEĞİŞTİR: adres, saat ve telefonu kendi bilgilerinle güncelle -->
+      <dt>Adres</dt><dd>Kapalıçarşı, SOKAK ADI No: 00, Fatih / İstanbul</dd>
+      <dt>Saatler</dt><dd>Pazartesi–Cumartesi 09.00–19.00<br>Pazar kapalı</dd>
+      <dt>Telefon</dt><dd><a href="tel:+90XXXXXXXXXX">+90 XXX XXX XX XX</a></dd>
+      <dt>Harita</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=Kapalıçarşı+İstanbul" target="_blank" rel="noopener">Google Haritalar’da aç</a></dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DÜKKAN ADI</span>
+    <span>Kapalıçarşı, İstanbul</span>
+  </div>
+</footer>
+
+
+<div class="bar" id="bar" hidden>
+  <button class="btn main" id="open" type="button">Sepetim (<span id="cnt">0</span>)</button>
+</div>
+
+<dialog id="sepet">
+  <h3>Sepetiniz</h3>
+  <ul class="lines" id="lines"></ul>
+  <div class="total" id="total"></div>
+  <input id="ad" autocomplete="name" placeholder="Ad soyad" aria-label="Ad soyad">
+  <input id="tel" type="tel" autocomplete="tel" placeholder="Telefon" aria-label="Telefon">
+  <textarea id="adres" autocomplete="street-address" placeholder="Teslimat adresi (dükkandan alacaksanız “dükkandan teslim” yazın)" aria-label="Teslimat adresi"></textarea>
+  <p class="kvkk">Bilgileriniz yalnızca siparişinizi hazırlamak ve teslim etmek için kullanılır. Kartla ödemede ad, telefon ve adres zorunludur.</p>
+  <p class="hata" id="hata" role="alert"></p>
+  <div class="actions">
+    <button class="btn main" id="wa" type="button">WhatsApp’tan sipariş ver</button>
+    <button class="btn" id="send" type="button">Kartla öde</button>
+    <button class="btn" id="close" type="button">Alışverişe dön</button>
+  </div>
+</dialog>
+
+<script>
+// DEĞİŞTİR: WhatsApp numaran (90 ile başlayan, boşluksuz)
+const WA_NUMBER = "90XXXXXXXXXX";
+// iyzico hazır olunca true yap. false iken "Kartla öde" butonu görünür ama pasif ("yakında") kalır.
+const ONLINE_ODEME = false;
+// DEĞİŞTİR: ürünler. p = kg fiyatı (₺). Aynı id ve fiyatlar netlify/functions/odeme.js içinde de olmalı.
+const PRODUCTS = [
+  {id:"sade", n:"Sade lokum",     d:"Klasik, yumuşak ve hafif.",         p:0, c:"#F3E6D0"},
+  {id:"fistik", n:"Antep fıstıklı", d:"Bol fıstıklı, en çok tercih edilen.", p:0, c:"#9DBF6A"},
+  {id:"ceviz", n:"Cevizli",        d:"Kıtır cevizli, dolgun tat.",        p:0, c:"#F2B84B"},
+  {id:"gul", n:"Gül aromalı",    d:"Hafif ve çiçeksi.",                 p:0, c:"#E88FA6"},
+  {id:"nar", n:"Nar aromalı",    d:"Ekşimsi ve ferah.",                 p:0, c:"#B5283F"},
+  {id:"limon", n:"Limonlu",        d:"Hafif ekşi, ferah bir tat.",        p:0, c:"#F6E27A"}
+];
+const STEP = 250; // her dokunuşta eklenen gram
+const cart = {};  // ürün sırası -> gram
+const $ = s => document.querySelector(s);
+const fmtG = g => g < 1000 ? g + " g" : (g/1000).toLocaleString("tr-TR") + " kg";
+const fmtP = v => v.toLocaleString("tr-TR", {maximumFractionDigits:2}) + " ₺";
+const lineP = i => PRODUCTS[i].p * (cart[i]||0) / 1000;
+
+$("#urunListesi").innerHTML = PRODUCTS.map((x,i) => `
+  <li>
+    <div class="cube" style="--c:${x.c}"></div>
+    <div><strong>${x.n}</strong><span class="d">${x.d}</span></div>
+    <div class="buy">
+      <span class="price">${x.p>0 ? fmtP(x.p)+" / kg" : "Fiyat için sorun"}</span>
+      <div class="qty">
+        <button type="button" data-i="${i}" data-d="-1" aria-label="${x.n} azalt">−</button>
+        <output id="q${i}">0</output>
+        <button type="button" data-i="${i}" data-d="1" aria-label="${x.n} artır">+</button>
+      </div>
+    </div>
+  </li>`).join("");
+
+function totals(){
+  const idx = Object.keys(cart).filter(i => cart[i] > 0);
+  return {idx, sum: idx.reduce((a,i) => a + lineP(i), 0)};
+}
+
+function refresh(){
+  PRODUCTS.forEach((_,i) => $("#q"+i).textContent = cart[i] ? fmtG(cart[i]) : "0");
+  const {idx, sum} = totals();
+  $("#bar").hidden = idx.length === 0;
+  $("#cnt").textContent = idx.length;
+  $("#lines").innerHTML = idx.map(i => `
+    <li><span>${PRODUCTS[i].n}<small>${fmtG(cart[i])}${PRODUCTS[i].p>0 ? " · "+fmtP(lineP(i)) : ""}</small></span>
+    <button type="button" data-rm="${i}">Kaldır</button></li>`).join("");
+  $("#total").textContent = sum > 0 ? "Tahmini toplam: " + fmtP(sum) : "";
+  if (idx.length === 0 && $("#sepet").open) $("#sepet").close();
+}
+
+$("#urunListesi").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  const i = b.dataset.i;
+  cart[i] = Math.max(0, (cart[i]||0) + STEP * Number(b.dataset.d));
+  refresh();
+});
+$("#lines").addEventListener("click", e => {
+  const b = e.target.closest("button[data-rm]"); if (!b) return;
+  delete cart[b.dataset.rm]; refresh();
+});
+$("#open").addEventListener("click", () => $("#sepet").showModal());
+$("#close").addEventListener("click", () => $("#sepet").close());
+$("#send").addEventListener("click", async () => {
+  const {idx} = totals(); if (!idx.length) return;
+  const name = $("#ad").value.trim(), phone = $("#tel").value.trim(), address = $("#adres").value.trim();
+  const err = $("#hata"), btn = $("#send");
+  if (!name || !phone || !address) { err.textContent = "Lütfen ad, telefon ve adres alanlarını doldurun."; return; }
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Yönlendiriliyor…";
+  try {
+    const r = await fetch("/.netlify/functions/odeme", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({items: idx.map(i => ({id: PRODUCTS[i].id, g: cart[i]})), name, phone, address})
+    });
+    const d = await r.json();
+    if (r.ok && d.url) { location.href = d.url; return; }
+    err.textContent = d.error || "Ödeme sayfası açılamadı. Lütfen tekrar deneyin.";
+  } catch (e) {
+    err.textContent = "Bağlantı hatası. Lütfen tekrar deneyin.";
+  }
+  btn.disabled = false; btn.textContent = "Kartla öde";
+});
+$("#wa").addEventListener("click", () => {
+  const {idx, sum} = totals(); if (!idx.length) return;
+  let t = "Merhaba, sipariş vermek istiyorum:\n\n";
+  idx.forEach(i => t += "• " + PRODUCTS[i].n + ": " + fmtG(cart[i]) + "\n");
+  if (sum > 0) t += "\nTahmini toplam: " + fmtP(sum);
+  const name = $("#ad").value.trim(), phone = $("#tel").value.trim(), address = $("#adres").value.trim();
+  if (name) t += "\n\nAd: " + name;
+  if (phone) t += "\nTelefon: " + phone;
+  if (address) t += "\nAdres/teslimat: " + address;
+  window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(t), "_blank", "noopener");
+});
+if (!ONLINE_ODEME) { $("#send").disabled = true; $("#send").textContent = "Kartla öde (yakında)"; }
+refresh();
+</script>
+
+</body>
+</html>
